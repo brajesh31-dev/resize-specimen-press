@@ -1,0 +1,3 @@
+# Security and privacy
+
+Privately report possible vulnerabilities when repository reporting is available; avoid submitting personal data or exploit details publicly. The viewport displays only two original fixed local SVG files and bounded integer dimension settings. No uploads, personal information, third-party scripts, accounts, analytics, persistence, or network submission. Runtime uses browser-native resize/scroll, controlled CSSOM dimension properties and DOM geometry. Same-origin content security policy restricts scripts, styles and images and prohibits forms and object embedding. Workflow actions are pinned and the browser checks assert no outside requests.
