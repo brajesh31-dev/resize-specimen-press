@@ -1,0 +1,3 @@
+# Design
+
+An imagined editorial print press with warm stock, marine ink-blue, orange accents and quiet serif display typography. Two original abstract plates use fixed 420×280 SVG dimensions: Register has independent modular blocks and Fold has contrasting diagonal planes. The bench preserves the plate's actual fixed dimensions; the viewport crops its visible portion and scrolls rather than reshaping the plate. Thin native border and restrained receipts let the browser grip remain visible. A dedicated stage ensures the native frame cannot exceed the containing width at supported sizes. On narrow layouts the frame and controls stack, and motion is limited to ordinary color transitions with reduced-motion support.
