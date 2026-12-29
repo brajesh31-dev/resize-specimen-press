@@ -1,0 +1,3 @@
+# Contribution
+
+Provide the original plate, viewport width, measured border/client/scroll dimensions and expected overflow. State whether native grip, numeric preview, Apply, Restore, Undo or Reset triggered the issue. Add an independent model or actual-browser regression. Run Node tests and hosted-style Chromium checks when available. Preserve native resize:both, real geometry, fixed original plate dimensions, equivalent keyboard inputs, bounded stage dimensions, local-only operation and source-accurate documentation. Do not replace the grip with custom pointer code or add external content. Report verified results and use private security reporting for vulnerabilities.
