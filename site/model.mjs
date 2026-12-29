@@ -1,0 +1,8 @@
+export const PLATE={width:420,height:280};
+export const plates=Object.freeze({register:'Register',fold:'Fold'});
+export const initial=Object.freeze({width:240,height:208,plate:'register'});
+const bound=(v,min,max)=>{if(!Number.isFinite(v))throw Error('Enter a finite dimension');return Math.min(max,Math.max(min,Math.round(v)))};
+export function clampSize(width,height,cap){if(!Number.isFinite(cap)||cap<200)throw Error('Specimen stage too narrow');return {width:bound(width,200,Math.min(480,Math.round(cap))),height:bound(height,160,360)}}
+export function expected(clientWidth,clientHeight){if(!Number.isInteger(clientWidth)||!Number.isInteger(clientHeight)||clientWidth<0||clientHeight<0)throw Error('Invalid client box');return {scrollWidth:Math.max(clientWidth,PLATE.width),scrollHeight:Math.max(clientHeight,PLATE.height),overflowX:Math.max(0,PLATE.width-clientWidth),overflowY:Math.max(0,PLATE.height-clientHeight)}}
+export function snapshot(width,height,plate){if(!Object.hasOwn(plates,plate)||!Number.isInteger(width)||width<200||width>480||!Number.isInteger(height)||height<160||height>360)throw Error('Invalid measured proof');return Object.freeze({width,height,plate})}
+export class Editor{constructor(){this.reset()}reset(){this.current=initial;this.history=[]}apply(width,height,plate){let next=snapshot(width,height,plate);if(JSON.stringify(next)===JSON.stringify(this.current))return false;this.history.push(this.current);if(this.history.length>32)this.history.shift();this.current=next;return true}undo(){if(!this.history.length)return false;this.current=this.history.pop();return true}}
