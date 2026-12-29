@@ -1,0 +1,13 @@
+name: Native resize interface
+description: Report an interaction or display discrepancy
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Native grip or keyboard preview steps and result
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Browser, viewport width, input method and motion
