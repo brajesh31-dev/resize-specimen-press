@@ -6,7 +6,7 @@
 
 ## Contents
 
-- [Intended live press](https://brajesh31-dev.github.io/resize-specimen-press/)
+- [Live press](https://brajesh31-dev.github.io/resize-specimen-press/)
 - [Resize bench](site/lab.html)
 - [Original plate archive](site/archive.html)
 - [Method and official references](site/method.html)
@@ -63,7 +63,25 @@ npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund pl
 CHROMIUM_PATH=/path/to/chromium npm run test:browser
 ```
 
-The independent bounded model suite tests 3,360 preview requests against a feasible-value enumeration and 2,640 actual-client rectangle assumptions against integer column/row counting. Hosted Chromium checks actual native CSS resize drag at desktop widths where the fixture exposes a grip, and requires real geometry change rather than a simulated event. All widths test native keyboard or touch preview, measured real client and scroll geometry, original plate replacement, applied vs draft, Restore, Undo and Reset. The browser contract uses four widths and two motion settings. Hosted results must be observed before success or availability is asserted.
+The independent bounded model suite tests 3,360 preview requests against a feasible-value enumeration and 2,640 actual-client rectangle assumptions against integer column/row counting. Hosted Chromium checks actual native CSS resize drag at desktop widths where the fixture exposes a grip, and requires real geometry change rather than a simulated event. All widths test native keyboard or touch preview, measured real client and scroll geometry, original plate replacement, applied vs draft, Restore, Undo and Reset. The browser contract uses four widths and two motion settings. See the specific observed hosted verification below.
+
+
+## Verified deployment receipt · 29 December 2026
+
+At [source revision 954996f](https://github.com/brajesh31-dev/resize-specimen-press/commit/954996fbe47d5291160594d198403af5072a5f2d), the [Pages workflow](https://github.com/brajesh31-dev/resize-specimen-press/actions/runs/52628542801) passed six model tests and all eight Chromium journeys, including actual native grip drags at both desktop widths under both motion settings. [CodeQL](https://github.com/brajesh31-dev/resize-specimen-press/actions/runs/52628542588) extracted all four tracked JavaScript files and both Actions files and uploaded results. All four displayed security alert lists had zero open findings at review; this is not a guarantee against all defects. A separate oracle against the published model passed 279,987 assertions (78,624 bounded size requests, 190,881 actual-client-size model comparisons, 3,600 independent history steps and invalid-input cases).
+
+A separate live browser interaction at the deployed bench observed these actual CSS pixel values:
+
+| Interaction | Border box | Client box | Scroll extent | Overflow |
+|---|---:|---:|---:|---:|
+| Opening Register | 240 × 208 | 221 × 189 | 420 × 280 | 199 × 91 |
+| Preview maximum | 480 × 360 | 476 × 356 | 476 × 356 | 0 × 0 |
+| Preview minimum | 200 × 160 | 181 × 141 | 420 × 280 | 239 × 139 |
+| Native grip drag | 308 × 255 | 289 × 236 | 420 × 280 | 131 × 44 |
+
+For each shown observation the independent model matched the DOM scroll extents. Fold 480 × 360 was applied, a minimum-size draft left it unchanged, Restore returned to the saved proof, Undo restored Register 240 × 208 and reset left history empty. The native grip subsequently changed both actual dimensions without modifying the applied snapshot, and Restore returned to its opening dimensions. The deployed session showed no document horizontal overflow or site errors. Other browser scrollbar metrics may differ.
+
+[Live resize bench](https://brajesh31-dev.github.io/resize-specimen-press/lab.html).
 
 ## Scope and provenance
 
